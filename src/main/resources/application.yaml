@@ -1,0 +1,50 @@
+spring:
+  application:
+    name: noteapi
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5432/notedb
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update  # Hibernate manages schema
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    open-in-view: false  # Disabled for REST API - prevents lazy loading issues
+    properties:
+      hibernate:
+        format_sql: true
+  
+  docker:
+    compose:
+      enabled: true
+      file: compose.yaml
+      lifecycle-management: start_and_stop
+      start:
+        command: up
+      stop:
+        command: down
+        timeout: 30s
+  
+  modulith:
+    events:
+      externalization:
+        enabled: true
+
+server:
+  port: 6700
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SIGNING_KEY:your-256-bit-secret-key-min-32-chars-change-in-production-please}
+  access-token-expiration: 18000000  # 5 hours in milliseconds
+  refresh-token-expiration: 180000000  # 50 hours in milliseconds
+
+logging:
+  level:
+    com.innogon.noteapi: DEBUG
+    org.springframework.modulith: DEBUG
+    org.springframework.security: DEBUG

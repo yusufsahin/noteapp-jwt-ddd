@@ -1,0 +1,15 @@
+package com.innogon.noteapi.iam.domain.exception;
+
+/**
+ * Domain Exception - Invalid credentials
+ */
+public class InvalidCredentialsException extends RuntimeException {
+    
+    public InvalidCredentialsException() {
+        super("Invalid username or password");
+    }
+    
+    public InvalidCredentialsException(String message) {
+        super(message);
+    }
+}

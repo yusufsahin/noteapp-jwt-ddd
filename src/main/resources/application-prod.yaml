@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/notedb
+    username: postgres
+    password: postgres
+  
+  jpa:
+    hibernate:
+      ddl-auto: update  # Let Spring Modulith create event_publication table
+    show-sql: false
+    open-in-view: false  # Disabled for REST API - prevents lazy loading issues
+    defer-datasource-initialization: false
+  
+  docker:
+    compose:
+      enabled: false  # Disable Docker Compose in production
+
+management:
+  health:
+    probes:
+      enabled: true  # Enable liveness/readiness probes for Kubernetes/Docker
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.innogon.noteapi: INFO
+    org.springframework.modulith: INFO
+    org.springframework.boot: INFO
+    org.hibernate: INFO
